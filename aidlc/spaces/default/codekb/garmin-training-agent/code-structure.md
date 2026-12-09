@@ -1,5 +1,9 @@
 # 코드 구조
 
+## 현재 기준 커밋 확인
+
+현재 경로 목록에는 `src/u1_exchange/` 및 `tests/u1_exchange/`가 있다. 아래 `src/` 부재 표현은 과거 스캔 시점의 진술이다. 현재 추적 파일에 `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml` 및 `crates/`는 없다.
+
 | 경로 | 역할 |
 | --- | --- |
 | `spec/u1/` | 공통 및 U2 소유 스키마, 두 registry manifest |
