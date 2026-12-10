@@ -10,3 +10,7 @@
 | `docs/` | 사용자 요구사항, 설계 결정 안내 |
 
 `src/`, 앱 패키징 설정 및 HTTP 진입점은 추적 파일에서 확인되지 않았다.
+
+## R-05 등록 입력 초점 분석
+
+`docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`는 INS-001~010 및 AT-001의 요구 기준을 담는다. `docs/decisions/README.md`는 작업별 설계 기록의 위치를 안내한다. 이전 조사에서 기록한 소스 구조 설명은 이 초점 분석에서 재검증하지 않았다.

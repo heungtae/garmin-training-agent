@@ -7,3 +7,12 @@
 | U1 구조 검증 | registry를 검증기로 연결 | 두 registry manifest, jsonschema, referencing |
 | 합성 계약 테스트 | 필드 구조, 호환 차단, 승인 산출물 보존 검사 | U1 구조 검증, 벡터, unittest, hashlib |
 | 제품 요구사항 문서 | 업무 흐름, 데이터, 외부 연동 전제 정의 | `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md` |
+
+## R-05 등록 입력 초점 분석
+
+### R-05 입력 구성요소 (승인 설계)
+
+| 구성요소 | 책임 | 소비자 |
+| --- | --- | --- |
+| #12 보호된 등록 의도 | 등록 시도를 대조할 보호된 영속 의도 제공 | #15 OperationControl |
+| #14 확정 설정 개정 | 유효 설정의 구성 ID 및 확정 개정 제공 | #15 OperationControl |
