@@ -11,3 +11,7 @@
 | C08 | 관찰 상태 및 실행 결과 |
 
 공통 URN 형식은 `urn:gta:contract:<이름>:1.0.0`이다. 테스트 호출점 `validator_for(identifier, registry=None)`은 기본 registry의 ID와 Detail fragment로 진입을 제한한다. `LLM_REQUEST`, `LLM_RESPONSE`, `EVALUATION`은 U2 소유다. 공개 HTTP API 또는 실제 Garmin 호출 구현은 확인되지 않았다.
+
+## R-05 운영 호출 경계
+
+제품 요구사항 INS-008은 CLI로 설치 및 운영 절차를 완료할 수 있어야 한다고 규정한다. #15 등록과 #11 확인된 제거의 구체 명령, 소유 근거 형식 및 API 호환성은 이번 조사 경로에서 확인되지 않았다.

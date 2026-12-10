@@ -7,3 +7,7 @@
 | U1 구조 검증 | registry를 검증기로 연결 | 두 registry manifest, jsonschema, referencing |
 | 합성 계약 테스트 | 필드 구조, 호환 차단, 승인 산출물 보존 검사 | U1 구조 검증, 벡터, unittest, hashlib |
 | 제품 요구사항 문서 | 업무 흐름, 데이터, 외부 연동 전제 정의 | `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md` |
+
+## 제품 요구사항 문서
+
+§4.1 INS-001~010은 설치, 등록, 실행과 운영의 요구사항을, §10의 AT-001은 초기 설정과 스케줄 등록 이후 정기 실행을 확인하는 기준을 제시한다. V-01~V-05는 이 문서 범위를 보완할 독립 검증 준비 항목이다.

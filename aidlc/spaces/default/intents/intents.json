@@ -22,5 +22,13 @@
     "scope": "refactor",
     "status": "complete",
     "request": "e0c2b4a5"
+  },
+  {
+    "uuid": "01a24ed9-4c63-7853-9012-cbcd0de6091e",
+    "slug": "r05-verify-prep",
+    "dirName": "261207-r05-verify-prep",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "b0a36de7"
   }
 ]
