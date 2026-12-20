@@ -1,0 +1,529 @@
+{
+  "baseline": {
+    "target": {
+      "installation": "fixture-install",
+      "configurationId": "fixture-config",
+      "configurationRevision": "fixture-revision",
+      "scheduleId": "fixture-schedule",
+      "jobPurpose": "COLLECTION_SYNC"
+    },
+    "unitExpectation": {
+      "manager": "fixture-manager",
+      "timer": "fixture-timer",
+      "oneshot": "fixture-oneshot",
+      "target": "fixture-oneshot",
+      "timerBody": "fixture-timer-body",
+      "oneshotBody": "fixture-oneshot-body",
+      "timerOverride": "fixture-timer-override",
+      "oneshotOverride": "fixture-oneshot-override",
+      "registered": true,
+      "active": true
+    },
+    "observed": {
+      "installation": {
+        "id": "fixture-install"
+      },
+      "intent": {
+        "installation": "fixture-install",
+        "configurationId": "fixture-config",
+        "configurationRevision": "fixture-revision",
+        "scheduleId": "fixture-schedule",
+        "jobPurpose": "COLLECTION_SYNC",
+        "protected": true
+      },
+      "revision": {
+        "configurationId": "fixture-config",
+        "configurationRevision": "fixture-revision",
+        "committed": true
+      },
+      "units": {
+        "manager": "fixture-manager",
+        "timer": "fixture-timer",
+        "oneshot": "fixture-oneshot",
+        "target": "fixture-oneshot",
+        "timerBody": "fixture-timer-body",
+        "oneshotBody": "fixture-oneshot-body",
+        "timerOverride": "fixture-timer-override",
+        "oneshotOverride": "fixture-oneshot-override",
+        "registered": true,
+        "active": true
+      }
+    },
+    "final": {
+      "installation": {
+        "id": "fixture-install"
+      },
+      "intent": {
+        "installation": "fixture-install",
+        "configurationId": "fixture-config",
+        "configurationRevision": "fixture-revision",
+        "scheduleId": "fixture-schedule",
+        "jobPurpose": "COLLECTION_SYNC",
+        "protected": true
+      },
+      "revision": {
+        "configurationId": "fixture-config",
+        "configurationRevision": "fixture-revision",
+        "committed": true
+      },
+      "units": {
+        "manager": "fixture-manager",
+        "timer": "fixture-timer",
+        "oneshot": "fixture-oneshot",
+        "target": "fixture-oneshot",
+        "timerBody": "fixture-timer-body",
+        "oneshotBody": "fixture-oneshot-body",
+        "timerOverride": "fixture-timer-override",
+        "oneshotOverride": "fixture-oneshot-override",
+        "registered": true,
+        "active": true
+      }
+    },
+    "consistencyProven": true,
+    "interrupted": false
+  },
+  "cases": [
+    {
+      "id": "V01",
+      "name": "collection sync",
+      "changes": {},
+      "expected": "eligible"
+    },
+    {
+      "id": "V01",
+      "name": "plan check",
+      "changes": {
+        "target.jobPurpose": "PLAN_CHECK",
+        "observed.intent.jobPurpose": "PLAN_CHECK",
+        "final.intent.jobPurpose": "PLAN_CHECK"
+      },
+      "expected": "eligible"
+    },
+    {
+      "id": "V02",
+      "name": "missing intent",
+      "changes": {
+        "observed.intent": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "intent unreadable",
+      "changes": {
+        "observed.intent": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "intent protection unknown",
+      "changes": {
+        "observed.intent.protected": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "wrong intent installation",
+      "changes": {
+        "observed.intent.installation": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "wrong intent configurationId",
+      "changes": {
+        "observed.intent.configurationId": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "wrong intent configurationRevision",
+      "changes": {
+        "observed.intent.configurationRevision": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "wrong intent scheduleId",
+      "changes": {
+        "observed.intent.scheduleId": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V02",
+      "name": "wrong intent jobPurpose",
+      "changes": {
+        "observed.intent.jobPurpose": "PLAN_CHECK"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V03",
+      "name": "missing revision",
+      "changes": {
+        "observed.revision": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V03",
+      "name": "uncommitted revision",
+      "changes": {
+        "observed.revision.committed": false
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V03",
+      "name": "revision for another configuration",
+      "changes": {
+        "observed.revision.configurationId": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V03",
+      "name": "different committed revision",
+      "changes": {
+        "observed.revision.configurationRevision": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V03",
+      "name": "revision unobservable",
+      "changes": {
+        "observed.revision": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit manager",
+      "changes": {
+        "observed.units.manager": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit manager",
+      "changes": {
+        "observed.units.manager": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit target",
+      "changes": {
+        "observed.units.target": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit target",
+      "changes": {
+        "observed.units.target": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit timerBody",
+      "changes": {
+        "observed.units.timerBody": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit timerBody",
+      "changes": {
+        "observed.units.timerBody": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit oneshotBody",
+      "changes": {
+        "observed.units.oneshotBody": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit oneshotBody",
+      "changes": {
+        "observed.units.oneshotBody": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit timerOverride",
+      "changes": {
+        "observed.units.timerOverride": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit timerOverride",
+      "changes": {
+        "observed.units.timerOverride": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit oneshotOverride",
+      "changes": {
+        "observed.units.oneshotOverride": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit oneshotOverride",
+      "changes": {
+        "observed.units.oneshotOverride": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit registered",
+      "changes": {
+        "observed.units.registered": false
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit registered",
+      "changes": {
+        "observed.units.registered": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unexpected unit active",
+      "changes": {
+        "observed.units.active": false
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "unobservable unit active",
+      "changes": {
+        "observed.units.active": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "expected body unobservable",
+      "changes": {
+        "unitExpectation.timerBody": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V04",
+      "name": "units unreadable",
+      "changes": {
+        "observed.units": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "installation changes before commit",
+      "changes": {
+        "final.installation.id": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "installation unobservable at commit",
+      "changes": {
+        "final.installation": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "revision changes before commit",
+      "changes": {
+        "final.revision.configurationRevision": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "revision unobservable at commit",
+      "changes": {
+        "final.revision": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "intent changes before commit",
+      "changes": {
+        "final.intent.scheduleId": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "intent unobservable at commit",
+      "changes": {
+        "final.intent": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "units changes before commit",
+      "changes": {
+        "final.units.oneshotBody": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "units unobservable at commit",
+      "changes": {
+        "final.units": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V05",
+      "name": "commit consistency not proven",
+      "changes": {
+        "consistencyProven": false
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V06",
+      "name": "interrupted attempt",
+      "changes": {
+        "interrupted": true
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V06",
+      "name": "retry rereads four sources and holds for changed revision",
+      "changes": {
+        "observed.revision.configurationRevision": "fixture-other",
+        "final.revision.configurationRevision": "fixture-other"
+      },
+      "expected": "hold",
+      "retry": true,
+      "expectedReads": [
+        "installation",
+        "intent",
+        "revision",
+        "units"
+      ]
+    },
+    {
+      "id": "V06",
+      "name": "retry uses stale installation",
+      "changes": {},
+      "expected": "hold",
+      "retry": true,
+      "staleGroup": "installation"
+    },
+    {
+      "id": "V06",
+      "name": "retry uses stale intent",
+      "changes": {},
+      "expected": "hold",
+      "retry": true,
+      "staleGroup": "intent"
+    },
+    {
+      "id": "V06",
+      "name": "retry uses stale revision",
+      "changes": {},
+      "expected": "hold",
+      "retry": true,
+      "staleGroup": "revision"
+    },
+    {
+      "id": "V06",
+      "name": "retry uses stale units",
+      "changes": {},
+      "expected": "hold",
+      "retry": true,
+      "staleGroup": "units"
+    },
+    {
+      "id": "V07",
+      "name": "report documents synthetic identity and deferred integration",
+      "changes": {},
+      "expected": "eligible",
+      "evidence": {
+        "kind": "synthetic",
+        "actualIntegration": "unverified"
+      }
+    },
+    {
+      "id": "V08",
+      "name": "missing installation",
+      "changes": {
+        "observed.installation": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V08",
+      "name": "wrong installation",
+      "changes": {
+        "observed.installation.id": "fixture-other"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V08",
+      "name": "installation unobservable",
+      "changes": {
+        "observed.installation": "unobservable"
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V09",
+      "name": "missing timer",
+      "changes": {
+        "observed.units.timer": null
+      },
+      "expected": "hold"
+    },
+    {
+      "id": "V09",
+      "name": "missing oneshot",
+      "changes": {
+        "observed.units.oneshot": null
+      },
+      "expected": "hold"
+    }
+  ]
+}
