@@ -2,3 +2,4 @@
 
 pub mod confirmed_removal_request;
 pub mod installation_identity;
+pub mod registration_inputs;

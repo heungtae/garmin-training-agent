@@ -24,6 +24,14 @@
     "request": "e0c2b4a5"
   },
   {
+    "uuid": "01a27746-c814-7203-8edf-10d6d6fe60bc",
+    "slug": "r05-input-integration",
+    "dirName": "261215-r05-input-integration",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e1629af9"
+  },
+  {
     "uuid": "01a252c5-b4c9-70d8-9b24-46faa06abf27",
     "slug": "r05-u2-foundation",
     "dirName": "261207-r05-u2-foundation",
