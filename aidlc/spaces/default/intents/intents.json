@@ -46,5 +46,13 @@
     "scope": "bugfix",
     "status": "complete",
     "request": "b0a36de7"
+  },
+  {
+    "uuid": "01a22f50-058a-7529-852c-772ed255fb7a",
+    "slug": "r05-registration-design",
+    "dirName": "261201-r05-registration-design",
+    "scope": "classic",
+    "status": "complete",
+    "request": "9ad939ae"
   }
 ]
