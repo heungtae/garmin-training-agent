@@ -16,6 +16,22 @@
     "request": "6424053e"
   },
   {
+    "uuid": "01a2351d-2000-71aa-be0a-9ccec79fe48a",
+    "slug": "issue-9",
+    "dirName": "261202-issue-9",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e0c2b4a5"
+  },
+  {
+    "uuid": "01a27746-c814-7203-8edf-10d6d6fe60bc",
+    "slug": "r05-input-integration",
+    "dirName": "261215-r05-input-integration",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e1629af9"
+  },
+  {
     "uuid": "01a22f50-058a-7529-852c-772ed255fb7a",
     "slug": "r05-registration-design",
     "dirName": "261201-r05-registration-design",
