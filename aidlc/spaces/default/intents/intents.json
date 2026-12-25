@@ -24,6 +24,14 @@
     "request": "e0c2b4a5"
   },
   {
+    "uuid": "01a27746-c814-7203-8edf-10d6d6fe60bc",
+    "slug": "r05-input-integration",
+    "dirName": "261215-r05-input-integration",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e1629af9"
+  },
+  {
     "uuid": "01a252e8-172f-71e6-a3fa-818c7bfd01fd",
     "slug": "r05-reg-inputs",
     "dirName": "261207-r05-reg-inputs",
