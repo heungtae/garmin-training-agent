@@ -30,5 +30,13 @@
     "scope": "refactor",
     "status": "complete",
     "request": "e1629af9"
+  },
+  {
+    "uuid": "01a252e8-172f-71e6-a3fa-818c7bfd01fd",
+    "slug": "r05-reg-inputs",
+    "dirName": "261207-r05-reg-inputs",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "03b23272"
   }
 ]
