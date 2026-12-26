@@ -1,0 +1,23 @@
+{
+  "stage": "infrastructure-design",
+  "unit": "u2-linux-agent",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR11.1", "NFR11.2", "NFR11.3", "NFR11.4", "NFR11.5"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "N/A", "target": "Local application logging only; no external secrets infrastructure" },
+    { "id": "NFR1.2", "status": "N/A", "target": "Path and permission checks belong to the local application; no host provisioning" },
+    { "id": "NFR5.1", "status": "N/A", "target": "Atomic local state storage; no infrastructure service" },
+    { "id": "NFR5.2", "status": "N/A", "target": "Per-install application coordination; no external lock service" },
+    { "id": "NFR5.3", "status": "N/A", "target": "Local reconcile logic; no infrastructure service" },
+    { "id": "NFR5.4", "status": "N/A", "target": "Local Linux process identity and pidfd design; no process manager registration" },
+    { "id": "NFR5.5", "status": "N/A", "target": "Default removal boundary is application-owned local files" },
+    { "id": "NFR5.6", "status": "N/A", "target": "C01 is a pinned local contract; no external infrastructure" },
+    { "id": "NFR5.7", "status": "N/A", "target": "Stop/remove state machine is implemented by the local application" },
+    { "id": "NFR5.8", "status": "N/A", "target": "Readiness timer and exit race are application behavior" },
+    { "id": "NFR5.9", "status": "N/A", "target": "Preservation check uses local synthetic files" },
+    { "id": "NFR11.1", "status": "N/A", "target": "Safe Korean output is local CLI behavior" },
+    { "id": "NFR11.2", "status": "N/A", "target": "Lifecycle evidence is local application output" },
+    { "id": "NFR11.3", "status": "N/A", "target": "30-second readiness is process behavior, not infrastructure" },
+    { "id": "NFR11.4", "status": "N/A", "target": "Unknown/blocked decisions are application behavior" },
+    { "id": "NFR11.5", "status": "N/A", "target": "Environment evidence is produced by build and qualification records, not deployed monitoring infrastructure" }
+  ]
+}

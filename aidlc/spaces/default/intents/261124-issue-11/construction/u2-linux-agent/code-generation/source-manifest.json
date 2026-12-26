@@ -1,0 +1,76 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-linux-agent",
+  "version": 1,
+  "writes": [
+    {
+      "path": "Cargo.lock"
+    },
+    {
+      "path": "Cargo.toml"
+    },
+    {
+      "path": "crates/u2-linux-agent/Cargo.toml"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/bin/readiness-exit-worker.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/bin/readiness-open-worker.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/bin/readiness-timeout-worker.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/main.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/host.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/installation.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/process_controller.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/process_identity.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/c01_release.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/cli.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/evidence_report.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/fixtures/c01-release-v1.json"
+    },
+    {
+      "path": "rust-toolchain.toml"
+    },
+    {
+      "path": "scripts/verify-u2-l01.sh"
+    },
+    {
+      "path": "verification/u2-l01-evidence.json"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/contract_consumer.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/paths.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/contract_consumer.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/tests/cli_fixture_root.rs"
+    }
+  ]
+}

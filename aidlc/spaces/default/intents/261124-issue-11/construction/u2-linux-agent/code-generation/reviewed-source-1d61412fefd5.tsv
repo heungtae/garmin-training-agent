@@ -1,0 +1,4 @@
+manifest	69aeca26111349adab0a20130ab3be9543343de843bfd855a1c76e7a1e41f511	-
+	crates/u2-linux-agent/src/main.rs	100644	f52498541cb89d2c65c46e160120c657a608cd86b4ab378cc08b9350596bbc30
+	crates/u2-linux-agent/src/operation_control/installation.rs	100644	0afc2058bb7ea17bbc46705a05643f29ef6471b0ce3c7262184a4888a1f3ad9c
+	crates/u2-linux-agent/src/operation_control/systemd.rs	100644	6c4cff13b23ff6f14dc336ae531c19f8177e948e5a688b2169be8e06a8246bed

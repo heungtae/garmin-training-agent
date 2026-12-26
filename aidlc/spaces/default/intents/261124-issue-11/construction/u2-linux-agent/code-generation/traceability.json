@@ -1,0 +1,274 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-linux-agent",
+  "upstream_ids": [
+    "AC1.1.1",
+    "AC1.1.2",
+    "AC1.1.3",
+    "AC1.1.4",
+    "AC1.2.1",
+    "AC1.2.2",
+    "AC1.2.3",
+    "AC1.2.4",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR3.7",
+    "BR3.8",
+    "NFR11.1",
+    "NFR11.2",
+    "AC1.1.5",
+    "AC1.1.6",
+    "AC1.2.6",
+    "AC1.2.5",
+    "NFR11.3",
+    "NFR11.4",
+    "NFR11.5",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR5.6",
+    "NFR5.7",
+    "NFR5.8",
+    "NFR5.9",
+    "BR1.5",
+    "BR1.6",
+    "BR1.7",
+    "BR1.8"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.1.1",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Installed product CLI fixture proves install/init/run/stop and missing C01 release rejection before start history writes; this synthetic Ubuntu/root boundary does not qualify supported Ubuntu."
+    },
+    {
+      "id": "AC1.1.2",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Fixture-root installed CLI exercises synthetic Ubuntu 24.04 and non-root runtime identity; real supported/unsupported host and permission matrix remains unqualified."
+    },
+    {
+      "id": "AC1.1.3",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Installed CLI covers missing-contract safe failure, successful run/stop, and preserved synthetic data; full configuration/diagnostic/retry matrix remains incomplete."
+    },
+    {
+      "id": "AC1.1.4",
+      "status": "OK",
+      "target": "scripts/verify-u2-l01.sh",
+      "evidence": "The verification script runs locked fmt, Clippy, release build, Rust tests, U1 tests, and preserved-contract checks; its latest full run is recorded below after this revision."
+    },
+    {
+      "id": "AC1.2.1",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Installed product CLI starts/stops a worker and exercises default remove after stop while preserving a data marker; unrelated registered-item preservation and real Ubuntu remain unqualified."
+    },
+    {
+      "id": "AC1.2.2",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Installed CLI normal stop and confirmed default remove preserve synthetic user data; interruption/retry is covered for stop/remove, while abnormal-stop and real data boundary remain unqualified."
+    },
+    {
+      "id": "AC1.2.3",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "State/identity/readiness errors return UNKNOWN/BLOCKED and fail closed."
+    },
+    {
+      "id": "AC1.2.4",
+      "status": "GAP",
+      "target": "verification/u2-l01-evidence.json",
+      "evidence": "Evidence classifies tests as synthetic and real supported Ubuntu as NOT_QUALIFIED; these fixture runs do not qualify the host."
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/tests/cli.rs",
+      "evidence": "tests/cli.rs::unknown_arguments_hide_secret_and_protected_reference_markers passes for distinct synthetic secret and protected-reference markers."
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/installation.rs",
+      "evidence": "host.rs::initialize_rejects_symbolic_link_and_non_private_root and process_controller.rs::broken_state_symlink_and_unsafe_history_permissions_block_removal pass; identity uncertainty returns UNKNOWN/BLOCKED."
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "scripts/verify-u2-l01.sh",
+      "evidence": "The full verification command runs the Rust unit/integration suite and U1 preservation checks; installation.rs tests cover durable removal intent and interruption recovery."
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/installation.rs",
+      "evidence": "installation.rs::installation_lock_blocks_a_separate_process passes; tests/cli.rs::independent_controller_processes_serialize_start_and_stop_remove_races exercises separate controller processes."
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/installation.rs",
+      "evidence": "installation.rs::interruption_after_removal_keeps_durable_original_intent_and_data passes and confirms the original removal intent survives interruption."
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "main.rs routes manual run and stop to ProcessController; tests/cli.rs exercises worker startup, readiness, stop, and default removal with synthetic state."
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/host.rs",
+      "evidence": "host.rs::administrator_is_required_but_systemd_is_not_a_prerequisite and the synthetic Ubuntu/version tests pass; no systemd setup is required."
+    },
+    {
+      "id": "BR1.3",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Separate installed product CLI processes exercise run/run, init/remove, and interrupted stop/remove serialization; supported OS lock and permission behavior remains unqualified."
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/host.rs",
+      "evidence": "host.rs::initialize_is_repeatable_and_does_not_replace_preserved_data and initialization state checks pass with synthetic temporary paths."
+    },
+    {
+      "id": "BR3.7",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "tests/cli.rs::help_describes_both_removal_confirmation_and_data_boundary checks the user-facing CLI surface and data-preservation warning."
+    },
+    {
+      "id": "BR3.8",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "tests/cli.rs::data_deletion_is_not_part_of_installation_removal confirms delete-data is rejected without changing data."
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "Safe Korean cause/action strings are returned for host and process errors; tests/cli.rs checks unknown argument output does not expose synthetic secret/reference markers."
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "scripts/verify-u2-l01.sh",
+      "evidence": "tests/evidence_report.rs::evidence_report_distinguishes_synthetic_from_real_ubuntu_qualification passes and the verification script runs it."
+    },
+    {
+      "id": "AC1.1.5",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "Installed product CLI early-worker-exit test proves failed run does not report success, writes FAILED history, and can retry; real supported-Ubuntu readiness behavior remains unqualified."
+    },
+    {
+      "id": "AC1.1.6",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Separate installed product CLI processes test run/run and init/remove interleavings behind test-only barriers; one owner outcome is observed, but real supported-host qualification remains open."
+    },
+    {
+      "id": "AC1.2.6",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "Installed product CLI confirms removal of a never-started install; unknown history/current-state no-change cases remain covered only at controller level and need product CLI evidence."
+    },
+    {
+      "id": "AC1.2.5",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/tests/cli_fixture_root.rs",
+      "evidence": "Separate product CLI stop/remove test interrupts stop while it owns the lock, confirms remove is blocked, retries stop, and then removes; actual PID-reuse and permission-denied host races remain open."
+    },
+    {
+      "id": "NFR11.3",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/tests/cli.rs",
+      "evidence": "Current-attempt readiness, pre-return exit, a worker that holds the readiness stream open, and 30-second child termination/reaping are exercised in tests/cli.rs."
+    },
+    {
+      "id": "NFR11.4",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/main.rs",
+      "evidence": "main.rs maps unknown identity/readiness state to a safe blocked error; process_controller.rs tests reject PENDING, broken symlink, and unsafe history state without successful removal."
+    },
+    {
+      "id": "NFR11.5",
+      "status": "OK",
+      "target": "verification/u2-l01-evidence.json",
+      "evidence": "Structured report records the test host, architecture, effective UID, toolchain/dependency versions, commands, synthetic result, NOT_QUALIFIED real supported-Ubuntu state, limits, unrun conditions, and next confirmation; report fields are tested."
+    },
+    {
+      "id": "NFR5.4",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/src/operation_control/process_identity.rs",
+      "evidence": "Synthetic persisted identity/pidfd tests pass; real PID reuse and procfs/pidfd permission-denial qualification remains open."
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/tests/cli.rs",
+      "evidence": "tests/cli.rs::manual_worker_start_persists_readiness_and_stop_reacquires_identity verifies preserved data after stop/default removal; delete-data is rejected."
+    },
+    {
+      "id": "NFR5.6",
+      "status": "GAP",
+      "target": "crates/u2-linux-agent/src/contract_consumer.rs",
+      "evidence": "Product run invokes strict local C01 ContractConsumer before process history/start writes; synthetic manifest and exact-byte digest CLI evidence passes. The authoritative release manifest is absent from checkout, so real registry delivery remains unverified."
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "tests/cli.rs normal stop and interrupted stop-receipt recovery pass; stop requires the attempt-bound receipt and process absence after pidfd signaling."
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "A monotonic 30-second deadline starts immediately after spawn; the open-stream worker test times out at 30.03 seconds and confirms child reaping."
+    },
+    {
+      "id": "NFR5.9",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/tests/cli.rs",
+      "evidence": "Synthetic data survives normal stop/default removal; interrupted stop receipt can be reconciled; data deletion is a separate rejected CLI request."
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "tests/cli.rs::manual_worker_stop_uses_pidfd_when_stop_socket_path_is_unavailable proves the pidfd signal path and attempt-bound receipt/absence checks."
+    },
+    {
+      "id": "BR1.6",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/operation_control/process_controller.rs",
+      "evidence": "Tests cover never-started, normal-stopped, PENDING/unknown, and confirmed FAILED history; ambiguous state stays blocked."
+    },
+    {
+      "id": "BR1.7",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/tests/cli.rs",
+      "evidence": "tests/cli.rs::manual_worker_start_persists_readiness_and_stop_reacquires_identity and data_deletion_is_not_part_of_installation_removal pass."
+    },
+    {
+      "id": "BR1.8",
+      "status": "OK",
+      "target": "verification/u2-l01-evidence.json",
+      "evidence": "verification/u2-l01-evidence.json plus tests/evidence_report.rs distinguishes synthetic evidence, actual test host, NOT_QUALIFIED supported Ubuntu, and unrun conditions."
+    }
+  ]
+}

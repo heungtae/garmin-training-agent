@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "1.0.0",
+  "executionHost": {
+    "classification": "verification-only",
+    "distribution": "Ubuntu 26.04.1 LTS",
+    "kernel": "Linux 7.0.0-44-generic",
+    "architecture": "x86_64",
+    "effectiveUid": 1000,
+    "qualification": "This host ran automated synthetic tests only; its presence does not qualify product installation or lifecycle behavior."
+  },
+  "toolchain": {
+    "rustc": "1.93.1",
+    "cargo": "1.93.1",
+    "python": "3.14.4",
+    "lockedDependencies": [
+      "libc 0.2.192",
+      "serde 1.0.230",
+      "serde_json 1.0.157",
+      "sha2 0.10.9"
+    ]
+  },
+  "evidence": {
+    "syntheticControlled": {
+      "status": "PASS",
+      "scope": "automated synthetic tests",
+      "limitations": "Tests use private temporary roots, a test-only non-default feature, and synthetic contract artifacts; they exercise installed product CLI processes but do not qualify a supported Ubuntu installation, real delivered C01 registry, OS permission races, or PID reuse.",
+      "claims": [
+        "attempt-bound readiness and pre-return process liveness",
+        "pidfd revalidation, graceful stop receipt, and confirmed process absence",
+        "same-install controller operations in separate test processes, stop/remove observation race, and preserved fixture data",
+        "strict local C01 1.0.0 parse and SHA-256 comparison for local common/schema/fixture bytes",
+        "actual installed product CLI install/init/run/stop and confirmed never-started removal on a private synthetic root",
+        "runtime C01 consumer rejects a missing release before writing process history and accepts exact synthetic local bytes",
+        "separate installed product CLI run processes serialize; stop/remove interleaving fails busy then permits confirmed removal while preserving a marker",
+        "fixture-root symlink rejection and release-mode refusal to compile with test-support",
+        "early worker exit is recorded as FAILED by the installed product CLI, never reports success, and a later run retries successfully",
+        "installed product CLI init/remove interleaving fails busy; interrupted stop/remove is blocked, stop retry succeeds, and confirmed removal preserves data"
+      ]
+    },
+    "realSupportedUbuntu": {
+      "status": "NOT_QUALIFIED",
+      "qualified": false,
+      "reason": "No isolated supported-Ubuntu installation lifecycle run with the approved administrator/runtime account arrangement was performed.",
+      "nextConfirmation": "Run install/init/run/stop/remove/reinstall in a disposable supported-Ubuntu environment with separate administrator and unprivileged runtime accounts; record actual OS, architecture, permissions, versions, command output, and limits."
+    },
+    "notRun": [
+      "real supported-Ubuntu install/init/run/stop/remove/reinstall lifecycle with separate administrator and runtime accounts",
+      "authoritative delivered release.json and registry artifacts; checkout currently has no release manifest",
+      "permission-denied procfs or pidfd behavior under a controlled non-root account",
+      "real PID reuse and executable replacement race qualification",
+      "cross-architecture Ubuntu execution qualification; this report records only the x86_64 test host",
+      "boot, logout, wake, and purpose-based scheduling, which remain follow-up requirements"
+    ],
+    "excludedByApprovedScope": [
+      "systemd service or timer registration, inspection, or qualification"
+    ]
+  },
+  "commands": [
+    "U1_PYTHON=target/u1-verify/bin/python bash scripts/verify-u2-l01.sh",
+    "cargo test --locked -p garmin-training-agent --test cli confirmed_failed_spawn_can_be_retried_without_manual_state_cleanup",
+    "cargo test --locked -p garmin-training-agent --test cli exited_start_attempt_can_be_retried_without_manual_state_cleanup",
+    "cargo test --locked -p garmin-training-agent --test cli independent_controller_processes_serialize_start_and_stop_remove_races",
+    "cargo test --locked -p garmin-training-agent --test cli readiness_peer_that_keeps_stream_open_is_reaped_at_the_deadline",
+    "cargo test --locked -p garmin-training-agent --test c01_release",
+    "cargo test --locked -p garmin-training-agent --test evidence_report",
+    "cargo test --locked -p garmin-training-agent --features test-support --test contract_consumer",
+    "cargo test --locked -p garmin-training-agent --features test-support --test cli_fixture_root",
+    "cargo check --locked --offline --release -p garmin-training-agent --features test-support (expected compile-time refusal)",
+    "cargo test --locked -p garmin-training-agent --features test-support --test cli_fixture_root -- --nocapture"
+  ],
+  "results": {
+    "format": "PASS",
+    "clippyWarningsDenied": "PASS",
+    "releaseBuild": "PASS",
+    "rustLibraryTests": "22 passed",
+    "c01Tests": "7 passed",
+    "cliTests": "16 passed",
+    "evidenceReportTests": "1 passed",
+    "u1Tests": "18 passed",
+    "u1PreservedContracts": "PASS",
+    "readinessTimeoutTest": "PASS, elapsed 30.00 seconds",
+    "openReadinessStreamDeadlineTest": "PASS, elapsed 30.03 seconds; child reaped and failed attempt recorded",
+    "fixtureRootProductCliTests": "7 passed",
+    "runtimeContractConsumerTests": "5 passed",
+    "testSupportReleaseGuard": "PASS, release+test-support compile refused by compile_error"
+  },
+  "nextConfirmation": "13 code-generation traceability GAPs and prior review NOT-READY findings remain. Synthetic product CLI and contract evidence does not qualify real supported Ubuntu or the absent authoritative C01 release registry; review the current changes independently before any stage completion."
+}
