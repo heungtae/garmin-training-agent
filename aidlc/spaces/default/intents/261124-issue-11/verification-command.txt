@@ -1,0 +1,1 @@
+PATH="$PWD/target/verify-rustup/toolchains/1.93.1-x86_64-unknown-linux-gnu/bin:$PATH" CARGO_HOME="$PWD/target/verify-cargo" CARGO_TARGET_DIR="$PWD/target/qualification-build" U1_PYTHON=target/u1-verify/bin/python bash scripts/verify-u2-l01.sh

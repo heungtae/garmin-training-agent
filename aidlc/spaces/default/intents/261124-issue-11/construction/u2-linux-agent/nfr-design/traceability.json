@@ -1,0 +1,23 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-linux-agent",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR5.1", "NFR5.2", "NFR5.3", "NFR5.4", "NFR5.5", "NFR5.6", "NFR5.7", "NFR5.8", "NFR5.9", "NFR11.1", "NFR11.2", "NFR11.3", "NFR11.4", "NFR11.5"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "security-design.md#비밀·자료-보호" },
+    { "id": "NFR1.2", "status": "OK", "target": "security-design.md#경계와-소유-확인" },
+    { "id": "NFR5.1", "status": "OK", "target": "reliability-design.md#상태-보존-및-대조" },
+    { "id": "NFR5.2", "status": "OK", "target": "scalability-design.md#설치별-직렬화" },
+    { "id": "NFR5.3", "status": "OK", "target": "reliability-design.md#상태-보존-및-대조" },
+    { "id": "NFR5.4", "status": "OK", "target": "security-design.md#경계와-소유-확인; logical-components.md#installationstore" },
+    { "id": "NFR5.5", "status": "OK", "target": "security-design.md#비밀·자료-보호" },
+    { "id": "NFR5.6", "status": "OK", "target": "logical-components.md#contractconsumer" },
+    { "id": "NFR5.7", "status": "OK", "target": "reliability-design.md#중지와-제거" },
+    { "id": "NFR5.8", "status": "OK", "target": "reliability-design.md#start-deadline" },
+    { "id": "NFR5.9", "status": "OK", "target": "reliability-design.md#중지와-제거" },
+    { "id": "NFR11.1", "status": "OK", "target": "observability-design.md#상태와-근거" },
+    { "id": "NFR11.2", "status": "OK", "target": "observability-design.md#상태와-근거" },
+    { "id": "NFR11.3", "status": "OK", "target": "performance-design.md#시작-준비-기한; reliability-design.md#start-deadline" },
+    { "id": "NFR11.4", "status": "OK", "target": "observability-design.md#상태와-근거" },
+    { "id": "NFR11.5", "status": "OK", "target": "observability-design.md#상태와-근거" }
+  ]
+}

@@ -3,7 +3,7 @@ name: aidlc-incident-response
 generated-by: aidlc-runner-gen
 description: >
   Run the AI-DLC `incident-response` stage (operation phase) in isolation, without
-  advancing the main workflow. Packages `/aidlc --stage incident-response --single`:
+  advancing the main workflow. Packages `$aidlc --stage incident-response --single`:
   the engine emits one run-stage directive for incident-response and its gate, the
   conductor runs it, then the single-stage run commits a synthetic-id pair and
   stops. The main workflow's Current Stage is never touched.
@@ -14,7 +14,7 @@ user-invocable: true
 # AI-DLC Stage Runner - incident-response
 
 Run the `incident-response` stage on its own. This is opt-in packaging over
-`/aidlc --stage incident-response --single`; the same stage is always reachable via
+`$aidlc --stage incident-response --single`; the same stage is always reachable via
 that flag without this skill.
 
 ## Steps
@@ -22,7 +22,7 @@ that flag without this skill.
 1. Ask the engine for the single-stage directive:
 
    ```bash
-   bun .codex/tools/aidlc-orchestrate.ts next --stage incident-response --single
+   aidlc engine orchestrate next --stage incident-response --single
    ```
 
    The engine emits one `run-stage` directive for `incident-response` (carrying the
@@ -34,7 +34,7 @@ that flag without this skill.
    first instead. For each part, apply `directive.rules_content` in array
    order and keep it as this stage's rules, and adopt `conductor_persona` when
    the part carries it. Then run
-   `bun .codex/tools/aidlc-orchestrate.ts continue <directive.receipt>` (the
+   `aidlc engine orchestrate continue <directive.receipt>` (the
    receipt is the 8-character string printed at the top of the directive; copy
    it, never rebuild it) and act on the directive that comes back. Do not call
    `report` for a part or tell the user about it. Repeat until the
@@ -52,7 +52,7 @@ that flag without this skill.
 3. When the stage's work is done, commit the single-stage record:
 
    ```bash
-   bun .codex/tools/aidlc-orchestrate.ts report --single --stage incident-response --result completed
+   aidlc engine orchestrate report --single --stage incident-response --result completed
    ```
 
    This records a STAGE_STARTED / STAGE_COMPLETED pair under a synthetic workflow

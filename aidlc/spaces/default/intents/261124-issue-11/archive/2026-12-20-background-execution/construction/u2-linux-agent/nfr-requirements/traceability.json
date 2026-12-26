@@ -1,0 +1,26 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u2-linux-agent",
+  "upstream_ids": [
+    "NFR1",
+    "NFR5",
+    "NFR11"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "NFR1.1, NFR1.2"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "NFR5.1, NFR5.2, NFR5.3"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "NFR11.1, NFR11.2"
+    }
+  ]
+}

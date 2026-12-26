@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "releaseId": "synthetic-release-v1",
+  "createdAt": "2026-11-18T00:00:00Z",
+  "commonDigest": "sha256:99171540be84fb12fe644fb9cd63919d1f98193062fd1a35fcb033894a28f2a7",
+  "contracts": [
+    { "contractId": "C03", "schemaId": "urn:gta:contract:C03:1.0.0", "schemaDigest": "sha256:e42c6223be7e7bcd5da2d5cace5bf6f058a878bd03cbaf3de3e83444803c0838", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" },
+    { "contractId": "C04", "schemaId": "urn:gta:contract:C04:1.0.0", "schemaDigest": "sha256:72de1d1f6579faa80242746553a0572641c8c4f32333ae9032de46b912e8b7b8", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" },
+    { "contractId": "C05", "schemaId": "urn:gta:contract:C05:1.0.0", "schemaDigest": "sha256:2fdf03168165cc648deaa762d547fc33712934b2db565dd6e21e55a8df36a2c0", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" },
+    { "contractId": "C06", "schemaId": "urn:gta:contract:C06:1.0.0", "schemaDigest": "sha256:4bed8448467fca57d7123875f581cd3d05567862600e4f5db442dd31f51829ed", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" },
+    { "contractId": "C07", "schemaId": "urn:gta:contract:C07:1.0.0", "schemaDigest": "sha256:9dca085d0409a9d653dbfc785cf5211d7c0856a42ab9005a2921b88d1772ce67", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" },
+    { "contractId": "C08", "schemaId": "urn:gta:contract:C08:1.0.0", "schemaDigest": "sha256:537623e7ccdb64c5b307bfe181e2f1d6ba974a48a8e934845cb951ef81490065", "fixturesDigest": "sha256:660fe56f8f546dc263549119ae6afad22e0dd8f88a3d9585f5119c71df21b721" }
+  ]
+}

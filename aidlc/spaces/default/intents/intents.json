@@ -62,5 +62,12 @@
     "scope": "refactor",
     "status": "complete",
     "request": "709ce53f"
+  },
+  {
+    "uuid": "01a20b22-9b5b-78da-a6ab-2107e7f6e0ee",
+    "slug": "issue-11",
+    "dirName": "261124-issue-11",
+    "scope": "classic",
+    "status": "in-flight"
   }
 ]

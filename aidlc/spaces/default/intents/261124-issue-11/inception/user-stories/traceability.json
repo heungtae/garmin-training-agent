@@ -1,0 +1,31 @@
+{
+  "stage": "user-stories",
+  "upstream_ids": [
+    "FR1.1",
+    "NFR1",
+    "NFR5",
+    "NFR11"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "US1.1, US1.2"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "US1.1, US1.2"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "US1.1, US1.2"
+    },
+    {
+      "id": "NFR11",
+      "status": "OK",
+      "target": "US1.1, US1.2"
+    }
+  ]
+}

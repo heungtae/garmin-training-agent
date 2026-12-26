@@ -1,0 +1,50 @@
+{
+  "stage": "nfr-design",
+  "unit": "u2-linux-agent",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR11.1",
+    "NFR11.2"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "security-design.md#권한경로와-계약-검사"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "security-design.md#권한경로와-계약-검사"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "security-design.md#권한경로와-계약-검사"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "scalability-design.md#동시-요청"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "reliability-design.md#상태-보존-및-대조"
+    },
+    {
+      "id": "NFR11.1",
+      "status": "OK",
+      "target": "observability-design.md#상태와-근거"
+    },
+    {
+      "id": "NFR11.2",
+      "status": "OK",
+      "target": "observability-design.md#상태와-근거"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex session-start",
+            "command": "aidlc engine adapter codex session-start",
             "timeout": 1800
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex record-human-turn",
+            "command": "aidlc engine adapter codex record-human-turn",
             "timeout": 1800
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex guard-tool-call",
+            "command": "aidlc engine adapter codex guard-tool-call",
             "timeout": 1800
           }
         ]
@@ -36,7 +36,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex deliver-stage-rules",
+            "command": "aidlc engine adapter codex deliver-stage-rules",
             "timeout": 1800
           }
         ],
@@ -48,7 +48,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex record-human-turn",
+            "command": "aidlc engine adapter codex record-human-turn",
             "timeout": 1800
           }
         ],
@@ -58,7 +58,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex audit-and-sensors",
+            "command": "aidlc engine adapter codex audit-and-sensors",
             "timeout": 3600
           }
         ],
@@ -68,7 +68,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex sync-workflow-state",
+            "command": "aidlc engine adapter codex sync-workflow-state",
             "timeout": 1800
           }
         ],
@@ -78,7 +78,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex rebuild-stage-graph",
+            "command": "aidlc engine adapter codex rebuild-stage-graph",
             "timeout": 1800
           }
         ],
@@ -90,7 +90,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex validate-state",
+            "command": "aidlc engine adapter codex validate-state",
             "timeout": 1800
           }
         ]
@@ -101,7 +101,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex log-subagent",
+            "command": "aidlc engine adapter codex log-subagent",
             "timeout": 1800
           }
         ]
@@ -112,7 +112,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bun .codex/tools/aidlc.ts engine adapter codex continue-workflow",
+            "command": "aidlc engine adapter codex continue-workflow",
             "timeout": 3600
           }
         ]

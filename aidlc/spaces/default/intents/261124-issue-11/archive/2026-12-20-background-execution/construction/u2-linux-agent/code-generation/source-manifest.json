@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-linux-agent",
+  "version": 1,
+  "writes": [
+    {
+      "path": "crates/u2-linux-agent/src/main.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/installation.rs"
+    },
+    {
+      "path": "crates/u2-linux-agent/src/operation_control/systemd.rs"
+    }
+  ]
+}
