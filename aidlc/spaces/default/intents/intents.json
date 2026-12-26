@@ -54,5 +54,13 @@
     "scope": "classic",
     "status": "complete",
     "request": "9ad939ae"
+  },
+  {
+    "uuid": "01a252c5-b4c9-70d8-9b24-46faa06abf27",
+    "slug": "r05-u2-foundation",
+    "dirName": "261207-r05-u2-foundation",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "709ce53f"
   }
 ]

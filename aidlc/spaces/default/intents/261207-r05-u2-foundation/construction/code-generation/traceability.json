@@ -1,0 +1,55 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1",
+    "FR2",
+    "FR3",
+    "NFR1",
+    "BR1.1",
+    "BR2.1",
+    "BR3.1",
+    "BR3.2"
+  ],
+  "coverage": [
+    {
+      "id": "FR1",
+      "status": "OK",
+      "target": "Cargo.toml"
+    },
+    {
+      "id": "FR2",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/installation_identity.rs"
+    },
+    {
+      "id": "FR3",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/confirmed_removal_request.rs"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "aidlc/spaces/default/intents/261207-r05-u2-foundation/construction/code-generation/code-summary.md"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "Cargo.toml"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/installation_identity.rs"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "crates/u2-linux-agent/src/confirmed_removal_request.rs"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "aidlc/spaces/default/intents/261207-r05-u2-foundation/construction/code-generation/code-summary.md"
+    }
+  ]
+}
