@@ -1,23 +1,29 @@
-# 컴포넌트 인벤토리
+# 구성요소 목록
 
-## U1 교환 스키마
+| 이름 | 책임 | 직접 의존성 |
+| --- | --- | --- |
+| U1 교환 스키마 | `common`, C01~C08 형식과 고정 ID | Draft 2020-12 |
+| U2 소유 스키마 | LLM 요청, 응답, 평가 형식 보존 | Draft 2020-12, 공통 스키마 |
+| U1 구조 검증 | registry를 검증기로 연결 | 두 registry manifest, jsonschema, referencing |
+| 합성 계약 테스트 | 필드 구조, 호환 차단, 승인 산출물 보존 검사 | U1 구조 검증, 벡터, unittest, hashlib |
+| 제품 요구사항 문서 | 업무 흐름, 데이터, 외부 연동 전제 정의 | `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md` |
 
-`spec/u1/`의 공통 정의 및 C01–C08. C02는 C01을, 각 교환 계약은 해당 공통 타입을 로컬 URN으로 참조한다.
+## 공통 및 U2 소유 스키마 등록부
 
-## U2 소유 보존 스키마
+`spec/u1/registry.json`은 Common/C01~C08 및 C03 Detail을, `u2-owned-registry.json`은 LLM 요청, 응답, 평가를 열거한다. 이번 상세 확인은 두 등록부를 대상으로 했다. 개별 스키마 설명은 이전 조사 기록을 유지한다.
 
-`spec/u1/`에 함께 보존된 LLM_REQUEST, LLM_RESPONSE, EVALUATION. 별도 manifest로 등록해 기존 승인 구조를 검증한다.
+## U1 구조 검증
 
-## 로컬 계약 레지스트리
+`tests/u1/u1_validation.py`는 두 등록부의 고정 식별자와 경로를 대조하고 구조 테스트용 검증기를 만든다.
 
-`spec/u1/registry.json` 및 `u2-owned-registry.json`. 레지스트리 의존성은 검증 도우미에서 명시적으로 설정한다.
+## 합성 계약 테스트
 
-## U1 검증 하네스
+`tests/u1/test_contract_cases.py`의 구조 검증과 `tests/u1_exchange/test_exchange_integration.py`의 교환 검증 조합을 확인했다.
 
-`tests/u1/`의 unittest, 승인 지문, 로컬 검증기 생성 코드와 합성 벡터. 런타임 어댑터 및 원격 데이터 의존성이 없다.
+## U1 교환 문서 검증
 
-## 제품 요구사항과 운영 지침
+`src/u1_exchange/`는 로컬 U1 계약과 문서, 분석, 정책, 시간 및 계획을 검증한다.
 
-`docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`, README 및 프로젝트 작업 규칙에서 제품 목표, 외부 검증 전제와 개발 환경을 설명한다.
+## 제품 요구사항 문서
 
-U2 승인 설계의 소유 컴포넌트는 [아키텍처](architecture.md)에 열거했다. 해당 컴포넌트는 기준 커밋에서 실행 코드로 아직 제공되지 않는다.
+`docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`의 설치·운영 및 검증 요구사항을 대조했다.

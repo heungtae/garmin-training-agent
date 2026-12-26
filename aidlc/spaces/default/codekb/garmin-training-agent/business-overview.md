@@ -1,7 +1,9 @@
-# 사업 개요
+# 업무 개요
 
-Garmin Training Agent는 운동 기록 수집·분석과 사용자 승인 기반 계획 전달을 목적으로 한다. 요구사항은 Linux 설치형 에이전트와 ChatGPT 내 훈련 계획 워크플로를 분리하고, 초기 저장 대상으로 GitHub 및 Google Drive를 지정한다. 실제 서비스 적격성은 계정·권한·API 제약을 별도로 확인해야 한다.
+Garmin Training Agent는 활동 자료의 분석, 훈련 계획의 승인 및 후속 전달을 목표로 한다. 현재 확인된 결과는 #8이 병합한 공통 교환 문서 규격 및 합성 구조 검증과 #9의 Python 교환 문서 검증이다. 사용자 활동 수집, 외부 분석, 계획 실행은 요구사항 및 승인 설계에 기록되어 있다. #9 모듈은 엄격한 JSON 읽기, 문서 전체 JCS 해시 및 GTA-NUMERIC-1 수치·기간 경계를 검증한다.
 
-기준 커밋의 제공 범위는 U1 교환 명세 및 합성 구조 검증이다. #11의 U2 L01 범위는 Ubuntu 24.04 이상 설치·초기화·실행·제거와 향후 구현을 위한 소유 모듈·어댑터 경계다. 제거 시 등록 실행을 중단하는 흐름과 데이터 삭제는 각각의 범위 확인이 필요하다.
+근거는 `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`, `spec/u1/registry.json`, `tests/u1/test_contract_cases.py`다.
 
-근거는 `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`의 DEC-001–010, INS-001 및 U2 기능 명세 F01이다.
+## R-05 설치 및 등록 입력
+
+SRS의 INS-001~008은 Linux 설치·운영 및 정기 작업 등록을 요구한다. 이번 배정은 현재 설치 인스턴스에 보호된 등록 의도(#12)와 확정 설정 개정(#14)을 연결하고 일치·누락·불일치 및 재시도 시 새 관측을 검증하는 범위다. #15의 실제 timer/oneshot 근거 발행과 #11 확인 제거 재개는 후속 범위다.

@@ -1,16 +1,21 @@
-# API와 교환 인터페이스
+# 교환 계약과 호출 경계
 
-| 식별자 | 계약 의미 |
-|---|---|
-| C01 / C02 | U2 / U3가 받는 공유 명세 배포 문서. C02는 C01 참조 |
-| C03 | 분석 스냅샷과 Detail 자료 |
-| C04 | 공유 정책 표현 |
-| C05 | 버전별 계획 문서 |
-| C06 | 승인 선언과 근거 위치. 독립 검증 필요 |
-| C07 | 폐기·교체·게시 취소 요청 |
-| C08 | 처리·게시 결과 기록 |
-| LLM_REQUEST / LLM_RESPONSE / EVALUATION | U2 소유 평가 요청·응답·결과의 보존 구조 |
+| 식별자 | 문서 또는 참조 |
+| --- | --- |
+| C01, C02 | 릴리스 명세와 그 구조를 참조하는 C02 |
+| C03 | 활동 분석 문서, 별도 허용된 `#/$defs/Detail` |
+| C04 | 동의 및 타이밍 정책 |
+| C05 | 훈련 계획 버전 |
+| C06 | 승인 증거와 대상 digest |
+| C07 | 계획 변경 요청 및 영향 |
+| C08 | 관찰 상태 및 실행 결과 |
 
-식별자는 `urn:gta:contract:<name>:1.0.0` 형태다. 기본 레지스트리에서 추가 허용하는 조각은 `urn:gta:contract:C03:1.0.0#/$defs/Detail`이다. `validator_for(identifier, registry=None)`는 잘못된 버전이나 미등록 식별자를 거절한다.
+공통 URN 형식은 `urn:gta:contract:<이름>:1.0.0`이다. 테스트 호출점 `validator_for(identifier, registry=None)`은 기본 registry의 ID와 Detail fragment로 진입을 제한한다. `LLM_REQUEST`, `LLM_RESPONSE`, `EVALUATION`은 U2 소유다. 공개 HTTP API 또는 실제 Garmin 호출 구현은 확인되지 않았다.
 
-이 커밋에서 입증되는 API 표면은 교환 문서와 로컬 테스트 함수다. 외부 HTTP 클라이언트 및 권한, 서비스의 실제 응답 형식, CLI 계약은 별도의 제품 구현과 검증에 속한다.
+## 확인된 로컬 검증 호출
+
+`src/u1_exchange/documents.py`의 `validate_document`는 UTF-8 JSON 입력을 정해진 크기·깊이 및 스키마로 제한하고 구조와 전체 문서 digest를 검증한다. `analysis.py`와 `projection.py`는 C03 완결성·개별 활동, C04 정책·동의 결속을 다루며 `plans.py`는 C05~C08의 계획·개정·처분·결과 근거를 대조한다. 이 호출들은 제품의 U1 문서 표면이다.
+
+## R-05 참조 계약
+
+`21ef58b` 등록 입력 명세에서 보호된 의도의 결속은 설치 인스턴스, 구성 ID, 확정 개정, 스케줄 ID, 작업 목적이다. 기존 목적 값은 `COLLECTION_SYNC`, `PLAN_CHECK`다. 지금 기준선에서는 해당 입력의 제품 호출 경계를 확인하지 못했다. Common/C01~C08 또는 U2 소유 등록부 형식을 이번 조사에서 수정하지 않았다.

@@ -1,11 +1,9 @@
 # 의존성
 
-`tests/u1/requirements.txt`가 `jsonschema[format]==4.19.2`를 직접 고정한다. `referencing`은 검증 하네스에서 가져오며 별도 핀은 이 파일에 없다.
+`test_contract_cases.py`와 `check_preserved_contracts.py`는 `case_vectors.py`와 `u1_validation.py`를 소비한다. `u1_validation.py`가 `spec/u1/`의 파일을 읽고 로컬 참조 자원을 구성한다. `C02.schema.json`은 C01을 참조하며 공통 정의는 `common.schema.json`에 있다. U2 보존 검사는 기본 registry에 U2 소유 세 스키마를 덧붙인다. 네트워크 자원 조회는 기본 registry 검증에서 거부되는 동작이 테스트로 정의되어 있다. Garmin, Drive, Calendar 및 LLM 제공자는 제품 요구사항의 외부 전제이며 이 코드 경로에서 호출되지 않는다.
 
-- `test_contract_cases.py` → `case_vectors.py`, `u1_validation.py`.
-- `test_schemas.py` → `approved_digests.py`, `u1_validation.py`.
-- `test_registry.py` → `test_schemas.py`, `u1_validation.py`, `referencing`.
-- `check_preserved_contracts.py` → 위 스키마·참조 헬퍼와 지문·벡터 도우미.
-- `u1_validation.py` → 두 manifest와 스키마 파일. 공통 registry는 U2 소유 manifest를 소비하지 않으며 보존용 확장이 공통 registry에 의존한다.
+## 교환 모듈과 R-05 참조
 
-U2 및 U3는 U1 명세를 각각 소비하도록 설계되어 있다. 실제 Garmin·GitHub·Drive·Calendar·외부 LLM 서비스 적격성과 Rust 도구·크레이트 조합 호환성은 이 의존 그래프로 확인할 수 없다.
+`documents.py`는 Common 및 C01~C08 고정 등록부, `jsonschema`, `referencing`, `rfc8785`를 사용한다. `numeric_period.py`는 문서 오류 형식을 공유하며 표준 라이브러리의 `Fraction` 및 `ZoneInfo`를 사용한다. `analysis.py`와 `plans.py`는 문서·수치 모듈을 사용하고 `projection.py`는 문서 모듈과 C03 식별자를 사용한다.
+
+R-05 후속 입력 대조의 참조 근거는 `fe461ab` 설치 식별 기반, `21ef58b` 보호된 등록 의도·확정 개정 계약, `c36ba56` 독립 검증 준비다. 실제 서비스 접근, 저장 보호 및 설정 공급자의 보장은 별도 검증을 요구한다.

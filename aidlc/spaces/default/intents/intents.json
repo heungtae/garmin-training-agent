@@ -16,6 +16,54 @@
     "request": "6424053e"
   },
   {
+    "uuid": "01a2351d-2000-71aa-be0a-9ccec79fe48a",
+    "slug": "issue-9",
+    "dirName": "261202-issue-9",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e0c2b4a5"
+  },
+  {
+    "uuid": "01a27746-c814-7203-8edf-10d6d6fe60bc",
+    "slug": "r05-input-integration",
+    "dirName": "261215-r05-input-integration",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "e1629af9"
+  },
+  {
+    "uuid": "01a252e8-172f-71e6-a3fa-818c7bfd01fd",
+    "slug": "r05-reg-inputs",
+    "dirName": "261207-r05-reg-inputs",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "03b23272"
+  },
+  {
+    "uuid": "01a24ed9-4c63-7853-9012-cbcd0de6091e",
+    "slug": "r05-verify-prep",
+    "dirName": "261207-r05-verify-prep",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "b0a36de7"
+  },
+  {
+    "uuid": "01a22f50-058a-7529-852c-772ed255fb7a",
+    "slug": "r05-registration-design",
+    "dirName": "261201-r05-registration-design",
+    "scope": "classic",
+    "status": "complete",
+    "request": "9ad939ae"
+  },
+  {
+    "uuid": "01a252c5-b4c9-70d8-9b24-46faa06abf27",
+    "slug": "r05-u2-foundation",
+    "dirName": "261207-r05-u2-foundation",
+    "scope": "refactor",
+    "status": "complete",
+    "request": "709ce53f"
+  },
+  {
     "uuid": "01a20b22-9b5b-78da-a6ab-2107e7f6e0ee",
     "slug": "issue-11",
     "dirName": "261124-issue-11",
