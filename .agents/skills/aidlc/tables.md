@@ -6,9 +6,9 @@ Generated tables, kept beside the skill as human-readable data: the engine route
 
 The orchestration engine resolves scope-level stage routing internally (it reads the compiled scope grid the table below summarises). The summary table is kept here as human-readable data — not dispatch logic — and is regenerated, never hand-edited. (One carve-out: `scope save` adds a plan the human chose to keep to the runtime scope registry (the durable `aidlc/scopes/<name>.md` record, projected into `.codex/scopes/aidlc-<name>.md` and a `scope-grid.json` entry) - that is the sanctioned write path for saved scopes, not a hand-edit; this summary table itself stays generated.)
 
-Source of truth: one file per scope under `.codex/scopes/aidlc-<name>.md` (identity + keywords + description + skeleton default) plus each stage's `scopes:` frontmatter (membership), transposed into the compiled grid at `bun .codex/tools/aidlc.ts engine graph compile`; regenerate this table with `bun .codex/tools/aidlc.ts engine gen scope-table`.
+Source of truth: one file per scope under `.codex/scopes/aidlc-<name>.md` (identity + keywords + description + skeleton default) plus each stage's `scopes:` frontmatter (membership), transposed into the compiled grid at `aidlc engine graph compile`; regenerate this table with `aidlc engine gen scope-table`.
 
-<!-- BEGIN: compiled scope grid via `bun .codex/tools/aidlc.ts engine gen scope-table` - do NOT hand-edit -->
+<!-- BEGIN: compiled scope grid via `aidlc engine gen scope-table` - do NOT hand-edit -->
 
 | Scope          | Depth         | TestStrategy | EXECUTE / Total |
 |----------------|---------------|--------------|-----------------|
@@ -32,7 +32,7 @@ Source of truth: one file per scope under `.codex/scopes/aidlc-<name>.md` (ident
 
 The engine reads the compiled `data/stage-graph.json` directly for all routing; this table is the human-readable mirror of that graph (each compiled stage, its phase, execution mode, lead/support agents, and run mode) — data, not dispatch logic.
 
-<!-- BEGIN: compiled stage graph via `bun .codex/tools/aidlc.ts engine gen stage-table` - do NOT hand-edit -->
+<!-- BEGIN: compiled stage graph via `aidlc engine gen stage-table` - do NOT hand-edit -->
 
 | Slug | # | Stage | Phase | Execution | Lead Agent | Support Agents | Mode |
 |------|---|-------|-------|-----------|------------|----------------|------|

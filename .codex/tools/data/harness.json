@@ -28,5 +28,17 @@
       "CODEX_SESSION_ID",
       "CODEX_THREAD_ID"
     ]
+  },
+  "modelsAnswer": {
+    "schemaVersion": 1,
+    "kept": true
+  },
+  "providers": {
+    "schemaVersion": 1,
+    "provider": "current"
+  },
+  "trust": {
+    "schemaVersion": 1,
+    "reviewed": true
   }
 }
