@@ -1,0 +1,1 @@
+"이번 프로젝트는 garmmin의 personal api 를 사용해서 데이터를 수집하고 개인 google drive, github 에 저장하고 데이터를 분석해 가는 방향으로 설정한 겅야. 즉 garmin과 어떠한 계약도 되지 않은 프로젝트야. parsonal api swagger docs에서 최대한 정보를 읽어 설계에 포함하도록 하고 전체 설계서의 검증 계획에 업데이트 하도록해."

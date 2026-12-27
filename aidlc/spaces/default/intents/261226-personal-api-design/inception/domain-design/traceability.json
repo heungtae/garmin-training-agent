@@ -1,0 +1,55 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "FR1",
+    "FR2",
+    "FR3",
+    "FR4",
+    "FR5",
+    "FR6",
+    "FR7",
+    "FR8"
+  ],
+  "coverage": [
+    {
+      "id": "FR1",
+      "status": "OK",
+      "target": "DataAccessPolicy"
+    },
+    {
+      "id": "FR2",
+      "status": "OK",
+      "target": "ActivityCollection"
+    },
+    {
+      "id": "FR3",
+      "status": "OK",
+      "target": "DataAccessPolicy"
+    },
+    {
+      "id": "FR4",
+      "status": "OK",
+      "target": "ActivityCollection"
+    },
+    {
+      "id": "FR5",
+      "status": "OK",
+      "target": "AnalysisPublication"
+    },
+    {
+      "id": "FR6",
+      "status": "OK",
+      "target": "ActivityCollection"
+    },
+    {
+      "id": "FR7",
+      "status": "OK",
+      "target": "AnalysisPublication"
+    },
+    {
+      "id": "FR8",
+      "status": "OK",
+      "target": "OperationControl"
+    }
+  ]
+}

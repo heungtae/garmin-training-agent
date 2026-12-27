@@ -1,9 +1,11 @@
-# 의존성
+# 의존관계
 
-`test_contract_cases.py`와 `check_preserved_contracts.py`는 `case_vectors.py`와 `u1_validation.py`를 소비한다. `u1_validation.py`가 `spec/u1/`의 파일을 읽고 로컬 참조 자원을 구성한다. `C02.schema.json`은 C01을 참조하며 공통 정의는 `common.schema.json`에 있다. U2 보존 검사는 기본 registry에 U2 소유 세 스키마를 덧붙인다. 네트워크 자원 조회는 기본 registry 검증에서 거부되는 동작이 테스트로 정의되어 있다. Garmin, Drive, Calendar 및 LLM 제공자는 제품 요구사항의 외부 전제이며 이 코드 경로에서 호출되지 않는다.
+| 소비자 | 의존성 | 관찰된 용도 |
+|---|---|---|
+| Rust 수집 경계 | reqwest, rustls, serde_json | Garmin HTTPS 호출과 JSON 응답 처리 |
+| Rust 운영 제어 | libc, 표준 라이브러리 | 파일·프로세스·pidfd·권한 처리 |
+| Rust 계약 소비 | serde, serde_json, sha2 | 로컬 release/계약 파일 구조와 digest 확인 |
+| Python 교환 검증 | jsonschema, referencing, rfc8785 | 등록 스키마·문서 형식과 canonicalization 검증 |
+| 합성 테스트 | Rust test, Python unittest | 데이터·정책·운영 실패 및 경계 검증 |
 
-## 교환 모듈과 R-05 참조
-
-`documents.py`는 Common 및 C01~C08 고정 등록부, `jsonschema`, `referencing`, `rfc8785`를 사용한다. `numeric_period.py`는 문서 오류 형식을 공유하며 표준 라이브러리의 `Fraction` 및 `ZoneInfo`를 사용한다. `analysis.py`와 `plans.py`는 문서·수치 모듈을 사용하고 `projection.py`는 문서 모듈과 C03 식별자를 사용한다.
-
-R-05 후속 입력 대조의 참조 근거는 `fe461ab` 설치 식별 기반, `21ef58b` 보호된 등록 의도·확정 개정 계약, `c36ba56` 독립 검증 준비다. 실제 서비스 접근, 저장 보호 및 설정 공급자의 보장은 별도 검증을 요구한다.
+`Cargo.lock`과 직접 의존성은 고정돼 있으나 현재 reqwest 및 lock 변경은 미커밋이다. 스키마 등록부는 로컬 참조를 사용하며 외부 저장소·Calendar·LLM에 대한 제품 어댑터는 확인되지 않았다. Rust와 Python 검증기의 실제 통합 경로는 코드상 확인되지 않았다.

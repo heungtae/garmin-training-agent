@@ -69,5 +69,21 @@
     "dirName": "261124-issue-11",
     "scope": "classic",
     "status": "in-flight"
+  },
+  {
+    "uuid": "01a2b115-7470-7c13-9518-c9bb089be31a",
+    "slug": "garmin-api-contract",
+    "dirName": "261226-garmin-api-contract",
+    "scope": "poc",
+    "status": "in-flight",
+    "request": "a55273f6"
+  },
+  {
+    "uuid": "01a2b21b-d59a-7bdd-bb20-03bd23bc2a3b",
+    "slug": "personal-api-design",
+    "dirName": "261226-personal-api-design",
+    "scope": "classic",
+    "status": "complete",
+    "request": "010418a8"
   }
 ]
