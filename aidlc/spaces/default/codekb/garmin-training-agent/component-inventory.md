@@ -1,29 +1,19 @@
 # 구성요소 목록
 
-| 이름 | 책임 | 직접 의존성 |
-| --- | --- | --- |
-| U1 교환 스키마 | `common`, C01~C08 형식과 고정 ID | Draft 2020-12 |
-| U2 소유 스키마 | LLM 요청, 응답, 평가 형식 보존 | Draft 2020-12, 공통 스키마 |
-| U1 구조 검증 | registry를 검증기로 연결 | 두 registry manifest, jsonschema, referencing |
-| 합성 계약 테스트 | 필드 구조, 호환 차단, 승인 산출물 보존 검사 | U1 구조 검증, 벡터, unittest, hashlib |
-| 제품 요구사항 문서 | 업무 흐름, 데이터, 외부 연동 전제 정의 | `docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md` |
+## CLI
+설치·초기화·백그라운드 시작/중지·확인된 제거를 처리한다. `main.rs`와 운영 제어에 의존한다.
 
-## 공통 및 U2 소유 스키마 등록부
+## 계약 소비
+Rust의 `contract_consumer.rs`가 로컬 C01 manifest와 고정 스키마·fixture digest를 대조한다. 실제 배포 manifest 적격성은 별도다.
 
-`spec/u1/registry.json`은 Common/C01~C08 및 C03 Detail을, `u2-owned-registry.json`은 LLM 요청, 응답, 평가를 열거한다. 이번 상세 확인은 두 등록부를 대상으로 했다. 개별 스키마 설명은 이전 조사 기록을 유지한다.
+## Garmin 수집
+미커밋 `activity_collection.rs`가 Personal API 토큰·목록·상세를 제한적으로 읽고 부분 상태를 반환한다. CLI와 저장소에는 아직 연결되지 않았다.
 
-## U1 구조 검증
+## U1 교환 검증
+Python `documents`, `numeric_period`, `analysis`, `projection`, `plans`와 `spec/u1`이 교환 문서의 구조·의미·정책·계획을 검증한다.
 
-`tests/u1/u1_validation.py`는 두 등록부의 고정 식별자와 경로를 대조하고 구조 테스트용 검증기를 만든다.
+## 운영 및 등록 입력
+Ubuntu 호스트·설치, 프로세스 신원, 생명주기와 제거 경계를 다룬다. 등록 입력의 실제 관측 경계는 unavailable이면 Hold다.
 
-## 합성 계약 테스트
-
-`tests/u1/test_contract_cases.py`의 구조 검증과 `tests/u1_exchange/test_exchange_integration.py`의 교환 검증 조합을 확인했다.
-
-## U1 교환 문서 검증
-
-`src/u1_exchange/`는 로컬 U1 계약과 문서, 분석, 정책, 시간 및 계획을 검증한다.
-
-## 제품 요구사항 문서
-
-`docs/GARMIN_TRAINING_AGENT_REQUIREMENTS.md`의 설치·운영 및 검증 요구사항을 대조했다.
+## 기타 U2 소유 경계
+분석 게시, Calendar, 정책, 계획 수신 및 평가는 주석 수준의 모듈이며 실제 외부 어댑터가 아니다.

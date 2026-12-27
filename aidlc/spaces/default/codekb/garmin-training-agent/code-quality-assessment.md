@@ -1,9 +1,7 @@
-# 코드 품질과 검증 경계
+# 코드 품질 및 검증 상태
 
-`test_schemas.py`는 인벤토리, ID, 메타스키마, 승인 digest를 대조한다. `test_registry.py`는 고정 참조, 미등록 버전과 fragment, 원격 참조 거절을 확인한다. `test_contract_cases.py`는 공통 사례 43건의 구조 판정을 대조한다. `check_preserved_contracts.py`는 원본 사례 54건 및 U2 소유 구조 사례 11건의 보존 여부를 확인한다.
-
-구조 테스트의 SHA-256은 스키마·벡터 바이트 보존 검사다. 별도 제품 경로 `documents.py`는 입력 검사와 문서 전체 JCS SHA-256을, `numeric_period.py`는 정확 수치 및 기간 검사를 구현한다. `u1_validation.py`의 JSON 읽기는 여전히 등록부 및 스키마 로드용이다.
-
-테스트 실행, 정량 커버리지, CI 및 정적 분석 결과는 이번 소스 조사에서 확인하지 않았다. 이번 상세 범위에 CI/린트 설정 검증 근거는 없다.
-
-교환 통합 테스트는 C01/C02 릴리스 결속, 분석과 투영 조합, 구조에 유효한 의미 오류 차단, 동시 처리 시 입력·결과 보존을 다룬다. R-05는 설치·의도·개정 일치와 관측 누락·불일치, 재시도 시 새 관측을 검증해야 한다. 실제 #15 적용과 Ubuntu 관리자 검증은 소스 분석이나 합성 사례로 판단할 수 없다.
+- Rust에는 `#[test]` 단위·통합 시험과 feature-gated CLI fixture 테스트가 있고 Python에는 unittest 기반 구조·의미·정책·수치 사례가 있다. Garmin 실조회 시험은 ignored이며 명시적 opt-in이 필요하다.
+- `scripts/verify-u2-l01.sh`는 fmt, Clippy, locked offline release build, Rust 및 U1 검증 명령을 포함한다. 이 조사에서는 빌드·테스트·실조회 명령을 실행하지 않았다.
+- 이전 `verification/u2-l01-evidence.json`은 합성 검증 PASS와 실제 지원 Ubuntu 설치·수명주기 미적격, 실제 pidfd 권한 및 재사용 미검증을 구분한다. 현재 소스 전체의 최신 시험 결과로 대신 사용하지 않는다.
+- 사용자 작성 GitHub CI 설정과 별도 수치 coverage 설정은 확인되지 않았다. `README.md`의 앱 소스 부재 설명은 현재 checkout과 다르다.
+- 수집 반환 자료는 개인 원문일 수 있고, 현재 사용자에게 바로 실행되는 저장·게시 흐름이 없다. 타 서비스 연결, Garmin 원천 완전성 및 실환경 인증·실패 범위는 코드 조사만으로 입증할 수 없다.

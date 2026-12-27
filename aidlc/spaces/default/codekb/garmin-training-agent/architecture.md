@@ -1,40 +1,50 @@
-## Architecture Analysis
+# 아키텍처
 
-### 시스템 개요
+## System Overview
 
-정적 JSON Schema, 오프라인 Python 교환 검증 모듈 및 합성 검증 테스트가 있다. 교환 문서 형식과 테스트 소비자가 파일로 연결된다.
+단일 Cargo workspace의 Rust CLI/라이브러리와 별도 Python U1 검증 모듈로 구성된 저장소다. 계획된 외부 저장 및 일정 전달 모듈은 아직 구현되지 않았다. 미커밋 Garmin 수집은 공개 라이브러리 함수로 존재하며 CLI에서 호출하지 않는다.
 
-### 구성요소 관계
+## Architectural Style
 
-`spec/u1/registry.json`의 공통 자원을 `tests/u1/u1_validation.py`가 로컬 registry에 올린다. 구조 확인은 Draft 2020-12와 format checker를 사용한다. U2 소유 자원은 보존 검사에서 별도 registry로 합성된다. 교환 모듈의 `documents.py`도 고정 U1 스키마를 사용하며 의미 검사는 별도 모듈에서 수행한다.
+설치형 로컬 CLI와 라이브러리의 단일 저장소다. Python 검증기는 별도 함수 집합으로 배치되며 런타임 연결이 코드상 확인되지 않았다.
+
+## Component Relationships
+
+```mermaid
+flowchart LR
+  CLI[로컬 CLI] --> Contract[C01 계약 소비]
+  CLI --> Control[운영 및 프로세스 제어]
+  Collection[Garmin 수집 경계] --> Garmin[Personal API]
+  U1[U1 Python 검증] --> Schemas[고정 JSON Schema]
+  Publication[저장소 게시 경계] -. 미구현 .-> Storage[Drive 및 GitHub]
+```
+
+텍스트 대안: CLI는 로컬 계약과 운영 제어를 이용한다. Garmin 조회 경계와 U1 검증은 존재하지만 전체 수집·게시 경로로 결합되지 않았다.
+
+## Data Flow
+
+수집 함수는 호출자가 공급한 키로 토큰을 얻어 활동 목록·상세를 읽고 메모리 결과와 불완전 사유를 반환한다. 영속 저장이나 정규화·공유는 해당 함수에 없다. U1 검증은 별도로 제공된 바이트와 증거를 검사한다.
+
+## Key Design Decisions
+
+- 수집 전송은 고정 HTTPS 출처, 민감 header, 유한 크기·시간·페이지 예산을 사용한다.
+- 운영 CLI는 C01 계약을 확인한 후 독립 worker를 시작한다. 등록 관측 입력의 운영 경계가 없으면 Hold한다.
+
+## Improvement Opportunities
+
+Personal API의 버전 변경과 개인 데이터 경계를 설계에서 추적하고 수집을 저장·정규화 및 사용자 흐름에 연결할 필요가 있다. 실제 처리·전송 권한과 데이터 완전성은 별도 검증 대상이다.
 
 ## Interaction Diagrams
 
 ```mermaid
 sequenceDiagram
-    participant F as 합성 벡터
-    participant T as 계약 테스트
-    participant R as 로컬 스키마 레지스트리
-    F->>T: 사례와 기대 구조 판정
-    T->>R: 계약 식별자로 검증기 조회
-    R-->>T: 로컬 참조 기반 검증기
-    T->>T: 구조 판정을 기대값과 대조
+  participant Caller as 호출자
+  participant C as 수집 경계
+  participant G as Garmin Personal API
+  Caller->>C: 키와 제한된 조회 요청
+  C->>G: 토큰 발급 요청
+  C->>G: 목록 및 상세 조회
+  C-->>Caller: 메모리 결과와 불완전 사유
 ```
 
-텍스트 흐름은 합성 벡터 선택, 로컬 계약 조회, 구조 검사 결과 대조 순이다. 데이터베이스, 외부 호출, 앱 진입점은 확인되지 않았다.
-
-### U1 교환 문서의 로컬 데이터 흐름
-
-```mermaid
-flowchart LR
-    Bytes["교환 JSON 바이트"] --> Document["고정 스키마 검사 및 JCS 해시"]
-    Registry["로컬 U1 등록부"] --> Document
-    Document --> Semantic["분석·동의·계획·결과 의미 검사"]
-    Evidence["소비자가 제공한 근거"] --> Semantic
-```
-
-교환 JSON 바이트는 등록부에 고정된 구조 검사와 JCS 해시 산출을 거친다. 의미 검사 호출은 검증된 문서와 각 호출에 주어진 근거를 함께 확인한다.
-
-### R-05 설계 연결점
-
-`fe461ab`의 설치 식별 기반과 `21ef58b`의 #12·#14 입력 계약은 각각 별도 참조다. 후속 구현은 동일 시도의 설치와 입력을 대조하고 재시도에서 다시 읽어야 한다. 제품 경로의 실제 적용 및 발행은 이번 소스 조사에서 확인하지 않았다.
+텍스트 대안: 호출자는 수집 함수를 직접 호출하고, 함수는 Garmin 토큰·목록·상세를 읽어 결과와 한계 상태를 돌려준다.

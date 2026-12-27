@@ -1,0 +1,86 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-exchange-spec",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "S1 비밀 격리"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "S2 동의와 경로"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "S2 withheld 투영"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "S1 민감 자료 기본 제외"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "S1 불신 데이터와 고정 registry"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "S3 고정 릴리스"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "S3 변경 영향과 회귀"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "S3 원천 불완전성"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "S4 리비전 미확인 오류 종료"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "S4 실패와 미확인 격리"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "S5 요구사항 추적"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "S5 증거 수준 분리"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "S5 소비자와 환경별 적격성"
+    }
+  ]
+}
