@@ -2,7 +2,7 @@
 
 ## System Overview
 
-단일 Cargo workspace의 Rust CLI/라이브러리와 별도 Python U1 검증 모듈로 구성된 저장소다. 계획된 외부 저장 및 일정 전달 모듈은 아직 구현되지 않았다. 미커밋 Garmin 수집은 공개 라이브러리 함수로 존재하며 CLI에서 호출하지 않는다.
+단일 Cargo workspace의 Rust CLI/라이브러리와 별도 Python U1 검증 모듈로 구성된 저장소다. 계획된 외부 저장 및 일정 전달 모듈은 아직 구현되지 않았다. Garmin 수집은 공개 라이브러리 함수로 존재하며 CLI에서 호출하지 않는다.
 
 ## Architectural Style
 
@@ -29,6 +29,7 @@ flowchart LR
 
 - 수집 전송은 고정 HTTPS 출처, 민감 header, 유한 크기·시간·페이지 예산을 사용한다.
 - 운영 CLI는 C01 계약을 확인한 후 독립 worker를 시작한다. 등록 관측 입력의 운영 경계가 없으면 Hold한다.
+- Python 투영은 현행 동의, 정책 digest, 읽기·저장 경로와 허용 필드를 대조하고 자유 서술에 대한 별도 분류 근거가 없으면 거부한다 (`src/u1_exchange/projection.py`). 계획 선언도 승인 프로필 미자격 상태를 반환한다 (`plans.py`).
 
 ## Improvement Opportunities
 

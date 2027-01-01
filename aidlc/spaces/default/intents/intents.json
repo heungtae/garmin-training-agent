@@ -85,5 +85,13 @@
     "scope": "classic",
     "status": "complete",
     "request": "010418a8"
+  },
+  {
+    "uuid": "01a2baec-e537-7c88-b429-d65b9a46ed1d",
+    "slug": "issue3-chatgpt-verificat",
+    "dirName": "261228-issue3-chatgpt-verificat",
+    "scope": "security-patch",
+    "status": "complete",
+    "request": "3a161d09"
   }
 ]
